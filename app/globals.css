@@ -1,0 +1,199 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light theme keyed to the Veritas logo: white base, cool ink text,
+       blue -> purple brand gradient. Stored as HSL channels so Tailwind
+       alpha modifiers (bg-primary/20) keep working. */
+    --background: 0 0% 100%;
+    --foreground: 240 24% 9%;
+    --card: 240 33% 99%;
+    --elevated: 240 24% 97%;
+    --border: 240 16% 89%;
+    --hairline: 240 19% 93%;
+    --muted: 240 9% 40%;
+    --faint: 240 8% 56%;
+    --primary: 222 72% 50%;
+    --primary-deep: 230 64% 44%;
+    --primary-foreground: 0 0% 100%;
+    --accent: 297 56% 44%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Brand gradient stops (blue -> violet -> magenta), mirroring the mark. */
+    --brand-blue: #2356db;
+    --brand-violet: #6a34ad;
+    --brand-magenta: #a52e90;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-feature-settings: "ss01", "cv01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+
+  /* Lenis */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 999px;
+    border: 3px solid hsl(var(--background));
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--faint));
+  }
+}
+
+@layer components {
+  .container-edge {
+    @apply mx-auto w-full max-w-[1280px] px-6 sm:px-8 lg:px-12;
+  }
+
+  /* Eyebrow / kicker label */
+  .kicker {
+    @apply font-mono text-[0.7rem] uppercase tracking-[0.28em] text-faint;
+  }
+
+  /* Fine ruled hairline used as the "measured" motif */
+  .rule {
+    background: linear-gradient(
+      to right,
+      transparent,
+      hsl(var(--border)) 12%,
+      hsl(var(--border)) 88%,
+      transparent
+    );
+  }
+
+  /* Glow blobs */
+  .glow {
+    @apply pointer-events-none absolute rounded-full blur-[120px];
+    background: radial-gradient(
+      closest-side,
+      hsl(var(--primary) / 0.16),
+      transparent
+    );
+  }
+  .glow-violet {
+    @apply pointer-events-none absolute rounded-full blur-[120px];
+    background: radial-gradient(
+      closest-side,
+      hsl(var(--accent) / 0.16),
+      transparent
+    );
+  }
+
+  /* Brand gradient — the logo's blue -> violet -> magenta sweep */
+  .bg-brand {
+    background-image: linear-gradient(
+      115deg,
+      var(--brand-blue) 0%,
+      var(--brand-violet) 52%,
+      var(--brand-magenta) 100%
+    );
+  }
+  .text-brand {
+    background-image: linear-gradient(
+      115deg,
+      var(--brand-blue) 0%,
+      var(--brand-violet) 50%,
+      var(--brand-magenta) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+  .border-brand-glow {
+    box-shadow: 0 18px 50px -22px hsl(264 60% 45% / 0.45);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  /* Headline lines start masked; GSAP slides the inner span up into view. */
+  .line-mask {
+    overflow: hidden;
+    display: block;
+  }
+
+  /* Tabular figures for stat counters */
+  .tnum {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+
+  /* Grain overlay */
+  .grain::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.04;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Ruler tick background for "measured" panels */
+  .ticks {
+    background-image: repeating-linear-gradient(
+      to right,
+      hsl(var(--border) / 0.9) 0,
+      hsl(var(--border) / 0.9) 1px,
+      transparent 1px,
+      transparent 28px
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
